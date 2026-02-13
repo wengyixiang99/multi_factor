@@ -1,0 +1,28 @@
+data:
+  path: ./data
+  format: parquet   # parquet 或 csv
+
+backtest:
+  start: 2018-01-01
+  end: 2025-12-31
+  rebalance: M      # M=月频, W=周频(后续扩展)
+  top_n: 200
+  min_list_days: 120
+  min_avg_amount_20d: 20000000   # 2000万
+  cost_bps: 10                  # 双边10bp
+  stamp_tax_bps_sell: 5         # 卖出印花税(示例)
+
+model:
+  method: equal_weight          # equal_weight / ic_weight(后续扩展)
+  factors:
+    - EP
+    - BP
+    - ROE
+    - MOM_12_1
+    - VOL_60
+  directions:
+    EP: 1
+    BP: 1
+    ROE: 1
+    MOM_12_1: 1
+    VOL_60: -1
